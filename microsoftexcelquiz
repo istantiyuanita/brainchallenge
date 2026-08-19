@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260819-05-5fffd6c","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script><script src="/_sdk/7949ff62d67710d5.telemetry_sdk.js" integrity="sha512-KIvXA82Di44YY/RH9/63A9MuTuavYgDFG8PfErJn7Wli4K0LAOk+coo/aPXk3+ZNL96nHh9VYD4PE+fLes+laQ=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain Challenge — Microsoft Excel</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #102a43;
+      --navy: #0b2439;
+      --paper: #f4f8f8;
+      --green: #147a58;
+      --lime: #d9f99d;
+      --line: #d9e2ec;
+      --muted: #627d98;
+      --red: #be3c3c;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: "DM Sans", sans-serif; color: var(--ink); }
+    .app-shell {
+      width: 100%;
+      min-height: calc(100 * min(var(--vh, 1vh), 1vh));
+      background:
+        radial-gradient(circle at 8% 10%, rgba(217,249,157,.42), transparent 22rem),
+        linear-gradient(135deg, #f4f8f8 0%, #edf5f1 100%);
+    }
+    .grid-motif {
+      background-image: linear-gradient(rgba(16,42,67,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(16,42,67,.045) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .quiz-card { box-shadow: 0 22px 56px rgba(15, 45, 62, .13); }
+    .choice {
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .choice:not(:disabled):hover { transform: translateY(-2px); border-color: #147a58; box-shadow: 0 8px 20px rgba(20,122,88,.11); }
+    .choice.selected-correct { background: #e6f8ed; border-color: #147a58; color: #0b513a; }
+    .choice.selected-wrong { background: #fff0f0; border-color: #be3c3c; color: #8e2929; }
+    .choice:disabled { cursor: default; }
+    .feedback-enter { animation: feedbackIn .35s ease both; }
+    @keyframes feedbackIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .screen-enter { animation: screenIn .42s ease both; }
+    @keyframes screenIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .score-number { font-family: "Space Mono", monospace; }
+    .focus-ring:focus-visible { outline: 3px solid #74c69d; outline-offset: 3px; }
+    .progress-fill { transition: width .45s cubic-bezier(.2,.8,.2,1); }
+  </style>
+  <script src="/_sdk/0e8d3a91e1c6f495.data_sdk.js" type="text/javascript" integrity="sha512-c00oDoGjsMgluCLLEyVl3suwEkgjOGGplVFbsilUoBg4aMKNmsL3mwsc9r0dPn95qiSZyjBousQXgROkAW7p/w=="></script>
+  <script src="/_sdk/eba18683f23e5798.resizing_sdk.js" type="text/javascript" integrity="sha512-E0UWUllhwPXaNJtjyTKXWKrIE+FruPfFpO4mRmMDP2LI+U9bOizy5npCq6xx/JyWcvSK7D3TFf2wFR2Mha9kbA=="></script>
+ </head>
+ <body data-template-id="__page-root">
+  <div class="app-shell grid-motif">
+   <header class="w-full bg-[#0b2439] text-white border-b-4 border-[#d9f99d]">
+    <div class="max-w-5xl mx-auto px-5 py-5 sm:px-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+     <div>
+      <p data-template-id="brand-kicker" class="canva-text text-[#d9f99d] text-xs font-bold tracking-[.22em] uppercase"></p>
+      <h1 data-template-id="page-title" class="canva-text font-extrabold tracking-tight text-2xl sm:text-3xl"></h1>
+      <p data-template-id="page-subtitle" class="canva-text text-slate-300 text-sm mt-1"></p>
+     </div>
+     <div class="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 border border-white/15">
+      <div class="w-9 h-9 rounded-lg bg-[#d9f99d] text-[#0b2439] grid place-items-center"><i data-lucide="calculator" class="w-5 h-5"></i>
+      </div>
+      <div>
+       <p data-template-id="score-label" class="canva-text text-[11px] uppercase tracking-wider text-slate-300 font-bold"></p>
+       <p id="score-display" class="score-number text-lg font-bold" aria-live="polite">0</p>
+      </div>
+     </div>
+    </div>
+   </header>
+   <main class="w-full max-w-5xl mx-auto px-5 py-8 sm:px-8 sm:py-12">
+    <section id="quiz-screen" class="screen-enter" aria-labelledby="question-title">
+     <div class="flex items-end justify-between gap-4 mb-3">
+      <div>
+       <p data-template-id="progress-label" class="canva-text text-sm font-bold text-[#147a58]"></p>
+       <p id="progress-text" class="font-semibold text-[#102a43] mt-1" aria-live="polite">Soal 1/10</p>
+      </div><span id="score-chip" class="score-number text-sm font-bold text-[#147a58] bg-[#e6f8ed] rounded-full px-3 py-1">0/100</span>
+     </div>
+     <div class="w-full h-2 rounded-full bg-[#d9e2ec] overflow-hidden mb-7" role="progressbar" aria-label="Progres kuis" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+      <div id="progress-bar" class="progress-fill h-full rounded-full bg-[#147a58]" style="width:10%"></div>
+     </div>
+     <article class="quiz-card bg-white border border-[#d9e2ec] rounded-3xl overflow-hidden">
+      <div class="px-6 pt-7 pb-5 sm:px-10 sm:pt-10">
+       <div class="flex items-center gap-3 mb-5"><span id="question-badge" class="score-number inline-grid place-items-center w-10 h-10 rounded-xl bg-[#0b2439] text-[#d9f99d] text-sm">01</span> <span class="text-sm font-semibold text-[#627d98]">Pilih satu jawaban paling tepat</span>
+       </div>
+       <h2 id="question-title" class="text-xl sm:text-2xl font-bold leading-snug text-[#102a43]"></h2>
+      </div>
+      <div id="choices" class="px-6 pb-7 sm:px-10 sm:pb-9 grid gap-3" aria-label="Pilihan jawaban"></div>
+      <div id="feedback-box" class="hidden mx-6 mb-7 sm:mx-10 sm:mb-9 rounded-2xl border p-5" aria-live="polite">
+       <div class="flex gap-3">
+        <div id="feedback-icon" class="shrink-0 w-9 h-9 rounded-full grid place-items-center"></div>
+        <div>
+         <h3 id="feedback-title" class="font-bold"></h3>
+         <p id="feedback-text" class="mt-1.5 leading-relaxed text-sm sm:text-base"></p>
+        </div>
+       </div>
+      </div>
+      <div id="continue-wrap" class="hidden px-6 pb-7 sm:px-10 sm:pb-9"><button id="continue-button" type="button" data-template-id="continue-button" class="canva-button focus-ring w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-xl px-6 py-3.5 font-bold transition hover:brightness-95"> <span data-template-id="continue-text" class="canva-text"></span> <i data-lucide="arrow-right" class="w-5 h-5"></i> </button>
+      </div>
+     </article>
+    </section>
+    <section id="result-screen" class="hidden max-w-3xl mx-auto screen-enter" aria-labelledby="result-heading">
+     <article class="quiz-card bg-white rounded-3xl overflow-hidden border border-[#d9e2ec]">
+      <div class="bg-[#0b2439] text-center px-6 py-10 sm:py-12">
+       <div class="mx-auto mb-4 grid place-items-center w-16 h-16 rounded-2xl bg-[#d9f99d] text-[#0b2439]"><i data-lucide="trophy" class="w-8 h-8"></i>
+       </div>
+       <h2 id="result-heading" data-template-id="result-title" class="canva-text text-white font-extrabold tracking-tight text-3xl"></h2>
+       <p data-template-id="result-subtitle" class="canva-text text-slate-300 mt-2"></p>
+      </div>
+      <div class="p-6 sm:p-10">
+       <div class="rounded-2xl bg-[#edf7f1] border border-[#cce8d7] text-center p-6 mb-6">
+        <p data-template-id="final-score-label" class="canva-text text-sm font-bold uppercase tracking-wider text-[#147a58]"></p>
+        <p id="final-score" class="score-number text-5xl sm:text-6xl font-bold text-[#0b2439] mt-2">0/100</p>
+       </div>
+       <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-7">
+        <div class="border border-[#d9e2ec] rounded-xl p-4 text-center">
+         <p data-template-id="correct-label" class="canva-text text-xs font-bold text-[#627d98]"></p>
+         <p id="correct-count" class="score-number text-2xl font-bold text-[#147a58] mt-1">0/10</p>
+        </div>
+        <div class="border border-[#d9e2ec] rounded-xl p-4 text-center">
+         <p data-template-id="wrong-label" class="canva-text text-xs font-bold text-[#627d98]"></p>
+         <p id="wrong-count" class="score-number text-2xl font-bold text-[#be3c3c] mt-1">0/10</p>
+        </div>
+        <div class="border border-[#d9e2ec] rounded-xl p-4 text-center">
+         <p data-template-id="percentage-label" class="canva-text text-xs font-bold text-[#627d98]"></p>
+         <p id="percentage" class="score-number text-2xl font-bold text-[#0b2439] mt-1">0%</p>
+        </div>
+       </div>
+       <div class="rounded-2xl border-l-4 border-[#147a58] bg-[#f4f8f8] p-5">
+        <p data-template-id="category-label" class="canva-text text-xs uppercase tracking-wider font-bold text-[#627d98]"></p>
+        <h3 id="result-category" class="text-xl font-extrabold text-[#0b2439] mt-1"></h3>
+        <p id="motivation-text" class="text-[#486581] leading-relaxed mt-2"></p>
+       </div>
+       <div class="mt-7 flex flex-col sm:flex-row gap-3"><button id="restart-button" type="button" data-template-id="restart-button" class="canva-button focus-ring inline-flex justify-center items-center gap-2 rounded-xl px-6 py-3.5 font-bold transition hover:brightness-95"> <i data-lucide="rotate-ccw" class="w-5 h-5"></i> <span data-template-id="restart-text" class="canva-text"></span> </button> <button id="finish-button" type="button" data-template-id="finish-button" class="canva-button focus-ring inline-flex justify-center items-center gap-2 rounded-xl px-6 py-3.5 font-bold border-2 transition hover:bg-slate-50"> <i data-lucide="check-circle-2" class="w-5 h-5"></i> <span data-template-id="finish-text" class="canva-text"></span> </button>
+       </div>
+       <p id="finish-message" class="hidden mt-5 text-center text-sm font-semibold text-[#147a58]" aria-live="polite"></p>
+      </div>
+     </article>
+    </section>
+   </main>
+   <footer class="w-full text-center pb-7 px-5 text-xs text-[#627d98]">
+    <p data-template-id="footer-text" class="canva-text"></p>
+   </footer>
+  </div>
+  <script src="/_sdk/d97541380e824b1a.editing_sdk.js" integrity="sha512-iBVkuiyctyjmaqUwrsoYSc/nxwymdEKZMKPeBCNj6uN/7hFPTiMVeunYJjJVnUh1GNECKEyCerl7IHtlqhzSYQ=="></script>
+  <script>
+    const questions = [
+      { q:"Microsoft Excel tergolong sebagai perangkat lunak jenis apa?", options:["Pengolah kata (word processor)","Pengolah angka (spreadsheet)","Pengolah presentasi","Sistem operasi"], correct:1, feedback:["Pengolah kata digunakan untuk membuat dan mengedit dokumen teks. Microsoft Excel termasuk perangkat lunak pengolah angka.","Benar. Microsoft Excel merupakan perangkat lunak pengolah angka (spreadsheet) yang digunakan untuk mengelola data, melakukan perhitungan, dan menyajikan informasi.","Pengolah presentasi digunakan untuk membuat bahan presentasi dalam bentuk slide. Microsoft Excel digunakan terutama untuk mengolah data dan melakukan perhitungan.","Sistem operasi berfungsi mengelola perangkat keras dan perangkat lunak komputer. Microsoft Excel merupakan aplikasi pengolah angka, bukan sistem operasi."] },
+      { q:"Titik pertemuan antara kolom dan baris pada lembar kerja Excel disebut ....", options:["Range","Sheet","Cell (sel)","Chart"], correct:2, feedback:["Range adalah kumpulan atau rentang beberapa sel, bukan satu titik pertemuan antara kolom dan baris.","Sheet adalah lembar kerja dalam workbook Excel. Titik pertemuan kolom dan baris disebut cell.","Benar. Cell atau sel merupakan titik pertemuan antara kolom dan baris pada worksheet, misalnya sel B5.","Chart merupakan grafik untuk menyajikan data secara visual. Istilah untuk titik pertemuan kolom dan baris adalah cell."] },
+      { q:"Kolom pada Microsoft Excel ditandai dengan ....", options:["Angka","Huruf","Simbol","Tanggal"], correct:1, feedback:["Angka digunakan untuk menandai baris pada Excel, bukan kolom.","Benar. Kolom pada Excel ditandai menggunakan huruf, seperti A, B, C, dan seterusnya.","Simbol bukan penanda utama kolom pada Excel. Kolom ditandai menggunakan huruf.","Tanggal merupakan salah satu jenis data yang dapat dimasukkan ke dalam sel, bukan penanda kolom."] },
+      { q:"Baris pada Microsoft Excel ditandai dengan ....", options:["Huruf","Angka","Simbol","Warna"], correct:1, feedback:["Huruf digunakan untuk menandai kolom pada Excel, sedangkan baris ditandai dengan angka.","Benar. Baris pada Excel diberi penomoran menggunakan angka, dimulai dari 1 dan seterusnya.","Simbol bukan penanda baris pada Excel. Baris menggunakan angka sebagai identitasnya.","Warna dapat digunakan untuk memperjelas tampilan data, tetapi bukan sebagai penanda baris."] },
+      { q:'Bagian yang menampilkan alamat sel yang sedang aktif, misalnya "A1", disebut ....', options:["Formula Bar","Ribbon","Name Box","Title Bar"], correct:2, feedback:["Formula Bar digunakan untuk melihat, mengetik, dan mengedit isi atau rumus pada sel yang dipilih. Alamat sel ditampilkan pada Name Box.","Ribbon berisi kumpulan tab dan perintah Excel, seperti Home, Insert, dan Data. Bagian yang menampilkan alamat sel aktif adalah Name Box.","Benar. Name Box menampilkan alamat sel yang sedang aktif, misalnya A1.","Title Bar menampilkan nama dokumen atau workbook yang sedang digunakan. Alamat sel aktif ditampilkan pada Name Box."] },
+      { q:"Tempat untuk mengetik, mengedit, dan melihat isi rumus pada sel yang dipilih disebut ....", options:["Name Box","Formula Bar","Status Bar","Quick Access Toolbar"], correct:1, feedback:["Name Box digunakan untuk menampilkan alamat sel aktif atau menentukan nama rentang, bukan untuk mengedit isi rumus.","Benar. Formula Bar digunakan untuk mengetik, melihat, dan mengedit isi sel atau rumus pada sel yang dipilih.","Status Bar menampilkan informasi mengenai kondisi atau status lembar kerja, bukan tempat utama untuk mengedit rumus.","Quick Access Toolbar berisi tombol perintah yang sering digunakan, seperti Save dan Undo. Formula atau isi sel diedit melalui Formula Bar."] },
+      { q:"Kombinasi tombol (shortcut) yang digunakan untuk menyimpan dokumen Excel adalah ....", options:["Ctrl + P","Ctrl + C","Ctrl + S","Ctrl + F"], correct:2, feedback:["Ctrl + P digunakan untuk membuka perintah Print atau mencetak dokumen.","Ctrl + C digunakan untuk menyalin data atau objek yang dipilih.","Benar. Ctrl + S merupakan shortcut untuk menyimpan dokumen yang sedang dikerjakan.","Ctrl + F digunakan untuk mencari data tertentu dalam dokumen atau lembar kerja."] },
+      { q:"Fitur yang digunakan untuk mengisi data atau rumus secara otomatis dengan menarik sudut kanan bawah sel disebut ....", options:["Autosum","Autofill","Autosave","Autoformat"], correct:1, feedback:["Autosum digunakan untuk membantu memasukkan fungsi SUM secara cepat, bukan untuk mengisi pola data atau rumus dengan menarik sudut sel.","Benar. Autofill digunakan untuk mengisi data atau menyalin pola dan rumus secara otomatis dengan menarik fill handle pada sudut sel.","Autosave berkaitan dengan penyimpanan otomatis, bukan pengisian data atau rumus berdasarkan pola.","Autoformat berkaitan dengan pemformatan data atau tampilan. Fitur untuk mengisi data atau rumus secara otomatis adalah Autofill."] },
+      { q:"Satu file Excel yang dapat terdiri atas satu atau lebih worksheet disebut ....", options:["Workbook","Ribbon","Range","Chart"], correct:0, feedback:["Benar. Workbook merupakan file Excel yang dapat terdiri atas satu atau lebih worksheet.","Ribbon merupakan bagian antarmuka Excel yang berisi tab dan berbagai perintah, bukan nama untuk satu file Excel.","Range merupakan kumpulan atau rentang sel, bukan satu file Excel.","Chart merupakan grafik yang digunakan untuk menyajikan data secara visual, bukan file Excel."] },
+      { q:"Untuk mencari data tertentu pada lembar kerja Excel, shortcut yang digunakan adalah ....", options:["Ctrl + F","Ctrl + H","Ctrl + G","Ctrl + N"], correct:0, feedback:["Benar. Ctrl + F digunakan untuk membuka fitur Find sehingga pengguna dapat mencari data tertentu pada lembar kerja.","Ctrl + H digunakan untuk membuka fitur Find and Replace, bukan shortcut utama untuk pencarian sederhana.","Ctrl + G digunakan untuk membuka perintah Go To, yang membantu berpindah ke lokasi atau referensi tertentu.","Ctrl + N digunakan untuk membuat dokumen atau workbook baru, bukan untuk mencari data."] }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let correctAnswers = 0;
+    let locked = false;
+
+    const choices = document.getElementById("choices");
+    const feedbackBox = document.getElementById("feedback-box");
+    const continueWrap = document.getElementById("continue-wrap");
+
+    function renderQuestion() {
+      locked = false;
+      const question = questions[currentQuestion];
+      document.getElementById("question-title").textContent = question.q;
+      document.getElementById("question-badge").textContent = String(currentQuestion + 1).padStart(2, "0");
+      document.getElementById("progress-text").textContent = `Soal ${currentQuestion + 1}/10`;
+      document.getElementById("progress-bar").style.width = `${(currentQuestion + 1) * 10}%`;
+      document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow", currentQuestion + 1);
+      feedbackBox.classList.add("hidden");
+      continueWrap.classList.add("hidden");
+      choices.innerHTML = "";
+
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice focus-ring w-full text-left flex items-center gap-4 rounded-2xl border-2 border-[#d9e2ec] px-4 py-4 sm:px-5 bg-white font-medium text-[#243b53]";
+        button.setAttribute("aria-label", `Pilihan ${String.fromCharCode(65 + index)}: ${option}`);
+        button.innerHTML = `<span class="score-number shrink-0 w-8 h-8 rounded-lg bg-[#edf2f7] text-[#486581] grid place-items-center text-sm">${String.fromCharCode(65 + index)}</span><span>${option}</span>`;
+        button.addEventListener("click", () => selectAnswer(index, button));
+        choices.appendChild(button);
+      });
+      updateScore();
+    }
+
+    function selectAnswer(selectedIndex, selectedButton) {
+      if (locked) return;
+      locked = true;
+      const question = questions[currentQuestion];
+      const isCorrect = selectedIndex === question.correct;
+      const allChoices = [...choices.querySelectorAll("button")];
+
+      allChoices.forEach(button => button.disabled = true);
+      selectedButton.classList.add(isCorrect ? "selected-correct" : "selected-wrong");
+
+      if (isCorrect) {
+        score += 10;
+        correctAnswers += 1;
+      }
+
+      const icon = document.getElementById("feedback-icon");
+      const title = document.getElementById("feedback-title");
+      const feedbackText = document.getElementById("feedback-text");
+
+      feedbackBox.className = `feedback-enter mx-6 mb-7 sm:mx-10 sm:mb-9 rounded-2xl border p-5 ${isCorrect ? "bg-[#e6f8ed] border-[#a7dfbd]" : "bg-[#fff3f3] border-[#f0b8b8]"}`;
+      icon.className = `shrink-0 w-9 h-9 rounded-full grid place-items-center ${isCorrect ? "bg-[#147a58] text-white" : "bg-[#be3c3c] text-white"}`;
+      icon.innerHTML = `<i data-lucide="${isCorrect ? "check" : "x"}" class="w-5 h-5"></i>`;
+      title.textContent = isCorrect ? "Jawaban benar!" : "Mari pahami konsepnya.";
+      title.className = `font-bold ${isCorrect ? "text-[#0b513a]" : "text-[#8e2929]"}`;
+      feedbackText.textContent = question.feedback[selectedIndex];
+      feedbackText.className = `mt-1.5 leading-relaxed text-sm sm:text-base ${isCorrect ? "text-[#245b45]" : "text-[#7a3838]"}`;
+
+      continueWrap.classList.remove("hidden");
+      updateScore();
+      lucide.createIcons();
+    }
+
+    function updateScore() {
+      document.getElementById("score-display").textContent = score;
+      document.getElementById("score-chip").textContent = `${score}/100`;
+    }
+
+    function showResults() {
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+      const wrong = 10 - correctAnswers;
+      const percentage = score;
+      let category, motivation;
+
+      if (score >= 90) {
+        category = "Sangat Baik";
+        motivation = "Hebat! Pemahamanmu tentang dasar Microsoft Excel sudah sangat baik. Siap melanjutkan ke materi berikutnya?";
+      } else if (score >= 80) {
+        category = "Baik";
+        motivation = "Bagus! Kamu sudah memahami sebagian besar konsep dasar Microsoft Excel. Pertahankan dan tingkatkan lagi.";
+      } else if (score >= 70) {
+        category = "Cukup";
+        motivation = "Cukup baik! Beberapa konsep dasar masih perlu diperkuat. Coba perhatikan kembali bagian yang masih keliru.";
+      } else {
+        category = "Perlu Belajar Lagi";
+        motivation = "Jangan menyerah! Pelajari kembali materi dasar Microsoft Excel dan coba kuis ini sekali lagi.";
+      }
+
+      document.getElementById("final-score").textContent = `${score}/100`;
+      document.getElementById("correct-count").textContent = `${correctAnswers}/10`;
+      document.getElementById("wrong-count").textContent = `${wrong}/10`;
+      document.getElementById("percentage").textContent = `${percentage}%`;
+      document.getElementById("result-category").textContent = category;
+      document.getElementById("motivation-text").textContent = motivation;
+      document.getElementById("finish-message").classList.add("hidden");
+      lucide.createIcons();
+    }
+
+    document.getElementById("continue-button").addEventListener("click", () => {
+      if (currentQuestion === questions.length - 1) {
+        showResults();
+      } else {
+        currentQuestion += 1;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("restart-button").addEventListener("click", () => {
+      currentQuestion = 0;
+      score = 0;
+      correctAnswers = 0;
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      renderQuestion();
+    });
+
+    document.getElementById("finish-button").addEventListener("click", () => {
+      const message = document.getElementById("finish-message");
+      message.textContent = "Terima kasih telah menyelesaikan Brain Challenge. Tetap semangat belajar!";
+      message.classList.remove("hidden");
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderQuestion();
+      lucide.createIcons();
+    });
+  </script>
+ </body>
+</html>
